@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import Icon from '../components/Icon'
 import InputField from '../components/InputField'
-import { forgotPassword, login, register } from '../services/authService'
+import { forgotPassword, login, register, saveAccessToken } from '../services/authService'
 
 const headings = {
   login: ['Welcome back!', 'Your next campus journey starts here.'],
@@ -31,9 +31,11 @@ const strengthColors = [
 const textButton = 'font-medium text-primary hover:text-ink'
 
 export default function Auth() {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [view, setView] = useState('login')
   const [signupPassword, setSignupPassword] = useState('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(location.state?.message || '')
   const [loading, setLoading] = useState(false)
 
   const score = [
@@ -62,11 +64,8 @@ export default function Auth() {
       if (view === 'login') {
         const data = await login({ email: form.email, password: form.password })
         if (!data.access_token) throw new Error('The server did not return a token.')
-        localStorage.removeItem('access_token')
-        sessionStorage.removeItem('access_token')
-        const storage = form.remember ? localStorage : sessionStorage
-        storage.setItem('access_token', data.access_token)
-        setStatus('You are signed in.')
+        saveAccessToken(data.access_token, form.remember)
+        navigate('/journeys', { replace: true })
       } else if (view === 'signup') {
         await register({
           full_name: form.fullName,

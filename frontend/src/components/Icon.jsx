@@ -55,6 +55,49 @@ const icons = {
       <path d="m12 19-7-7 7-7m-7 7h14" />
     </>
   ),
+  arrowRight: (
+    <>
+      <path d="M5 12h14m-7-7 7 7-7 7" />
+    </>
+  ),
+  dashboard: (
+    <>
+      <rect x="4" y="4" width="6" height="6" rx="1" />
+      <rect x="14" y="4" width="6" height="6" rx="1" />
+      <rect x="4" y="14" width="6" height="6" rx="1" />
+      <rect x="14" y="14" width="6" height="6" rx="1" />
+    </>
+  ),
+  addCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v8m-4-4h8" />
+    </>
+  ),
+  logout: (
+    <>
+      <path d="M10 17l5-5-5-5m5 5H3" />
+      <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" />
+    </>
+  ),
+  origin: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  school: (
+    <>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5M22 9v6" />
+    </>
+  ),
+  close: (
+    <>
+      <path d="m18 6-12 12M6 6l12 12" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 20 }) {
